@@ -1,0 +1,180 @@
+h3 {
+  font-weight: bold;
+}
+
+.header {
+  background-image: url(/assets/background-banner.jpg);
+  background-size: cover; /* Giữ nguyên tỷ lệ, ảnh không bị vỡ */
+  background-position: center; /* Canh giữa và ưu tiên hiển thị phần trên của ảnh */
+  background-repeat: no-repeat; /* Không lặp ảnh */
+  height: 30vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search-info {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: white;
+  width: 60%;
+  margin: 20px;
+  justify-content: space-between;
+}
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filter-controls label {
+  font-weight: bold;
+}
+
+.form-check-input:checked {
+  background-color: #f7941d;
+  border-color: #f7941d;
+}
+.arrive {
+  display: flex;
+}
+.arrive p {
+  margin: 5px;
+  font-weight: bold;
+}
+#icon {
+  margin: 5px;
+}
+.time {
+  display: flex;
+}
+.time p {
+  margin: 3px;
+  color: #929292;
+}
+.changeSearch a {
+  color: #f7941d;
+  font-weight: bold;
+  text-decoration: none;
+}
+input {
+  margin-bottom: 10px;
+}
+.content {
+  display: flex;
+  flex-direction: row;
+  margin: 30px;
+}
+.flightList {
+  flex-grow: 1;
+  margin-left: 30px;
+}
+.flight1 {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 50px 0 30px;
+  background-color: white;
+  border: none;
+  box-shadow: 3px 6px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 18px;
+  padding: 20px;
+  padding-left: 40px;
+}
+.logoFlight {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.logoFlight p {
+  margin: 0 5px;
+}
+.time-about {
+  display: flex;
+  text-align: center;
+}
+.price {
+  color: #e70202;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.price sub {
+  color: black;
+  font-weight: 500;
+}
+.promo {
+  display: flex;
+  gap: 10px;
+}
+.promo p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #f7941d;
+  color: #f7941d;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.btn {
+  background-color: #f7941d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: #e5830f;
+}
+.btn:active {
+  background: transparent;
+  border: 1px solid #f7941d;
+  color: #f7941d;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-title {
+  font-weight: bold;
+  color: #f7941d;
+}
+
+.btn-save {
+  background-color: #f7941d;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.btn-save:hover {
+  background-color: #e5830f;
+}
+
+.btn-save:active {
+  background: transparent;
+  border: 1px solid #f7941d;
+  color: #f7941d;
+}
+
+.btn-cancel {
+  background-color: #808080;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.btn-cancel:hover {
+  background-color: #696969;
+}
+
+.btn-cancel:active {
+  background: transparent;
+  border: 1px solid #808080;
+  color: #808080;
+}

@@ -1,0 +1,128 @@
+section {
+  background-color: #f4f4f4;
+}
+
+h2 {
+  color: #f7941d;
+  font-weight: bold;
+}
+
+h4 {
+  font-weight: bold;
+}
+
+.payment-options {
+  background-color: white;
+}
+
+.payment-item {
+  overflow: hidden;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.payment-method {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.payment-method:hover {
+  background-color: #d9d9d9;
+}
+
+.payment-item.active .payment-method {
+  background-color: #f7941d;
+}
+
+.payment-method-name {
+  font-weight: bold;
+}
+
+.payment-method img {
+  height: 2rem;
+  width: 3rem;
+  object-fit: contain;
+}
+
+.payment-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.payment-details.active {
+  max-height: none;
+  opacity: 1;
+}
+
+.payment-details img {
+  height: 25rem;
+  width: 25rem;
+  object-fit: contain;
+}
+
+.flight-summary {
+  background: white;
+  overflow: hidden;
+}
+.summary-header {
+  background: #f7941d;
+}
+.summary-content {
+  padding: 1rem;
+}
+.time-about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+.time-location .time {
+  font-weight: bold;
+}
+.time-location .date {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.time-location .location {
+  font-size: 0.9rem;
+}
+.flight-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #929292;
+}
+.flight-duration .duration,
+.flight-duration .direct {
+  font-size: 0.8rem;
+}
+.flight-duration .line {
+  width: 70px;
+  height: 1px;
+  background-color: #929292;
+}
+.calculate {
+  margin-top: 1rem;
+}
+.calculate-row {
+  display: flex;
+  justify-content: space-between;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.total h3 {
+  color: #f7941d;
+  font-weight: bold;
+  font-size: 1.2rem;
+}

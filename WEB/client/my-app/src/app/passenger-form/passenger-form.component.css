@@ -1,0 +1,226 @@
+/* Header */
+#header {
+  background-image: url(../../assets/background-banner.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 30vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.hook h3 {
+  font-size: 3rem;
+  text-shadow: 3px 6px 15px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+  color: white;
+  margin: 0;
+  text-align: center;
+}
+.step {
+  color: #989797;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  width: 50vw;
+  position: absolute;
+  bottom: 0.5vw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5vh 3vw;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+.active-step {
+  color: #f7941d;
+  font-weight: 500;
+}
+.step p,
+.step i {
+  margin: 0;
+}
+
+/* Form Containers */
+.form-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+.form-label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: block;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Inputs & Selects */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select.form-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Passenger Items */
+.passenger-item {
+  border-bottom: 1px solid #d9d9d9;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.passenger-item label {
+  margin: 10px 0 5px 0;
+}
+
+/*  */
+.flight-summary {
+  background: white;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.summary-header {
+  background: #f7941d;
+  padding: 0.5rem;
+}
+
+.summary-header h5 {
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+}
+
+.summary-content {
+  padding: 1rem;
+}
+
+.flight-route {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.time-about {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.time-location .time {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.time-location .date {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.time-location .location {
+  font-size: 0.9rem;
+}
+
+.flight-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #929292;
+}
+
+.flight-duration .duration,
+.flight-duration .direct {
+  font-size: 0.8rem;
+}
+
+.flight-duration .line {
+  width: 70px;
+  height: 1px;
+  background-color: #929292;
+  margin: 0.3rem 0;
+}
+
+.calculate {
+  margin-top: 1rem;
+}
+
+.calculate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total h3 {
+  color: #f7941d;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.btn-sm {
+  background-color: #f7941d;
+  color: white;
+  font-weight: bold;
+}
+
+.btn-sm:hover {
+  background-color: #e5830f;
+  color: white;
+}
+
+.btn-sm:active {
+  background-color: rgba(0, 0, 0, 0);
+  color: #f7941d;
+}
+
+.btn-lg {
+  background-color: #f7941d;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.btn-lg:hover {
+  background-color: #e5830f;
+  color: white;
+}
+
+.btn-lg:active {
+  background-color: rgba(0, 0, 0, 0);
+  color: #f7941d;
+}
+
+@media (max-width: 768px) {
+  .hook h3 {
+    font-size: 2.5rem;
+  }
+  .step {
+    width: 70vw;
+  }
+}
+
+@media (max-width: 576px) {
+  .hook h3 {
+    font-size: 2rem;
+  }
+  .step {
+    width: 90vw;
+    font-size: 0.8rem;
+  }
+}

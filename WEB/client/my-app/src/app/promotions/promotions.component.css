@@ -1,0 +1,106 @@
+.banner {
+  background-image: url("/assets/background-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 15.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 4.375rem;
+  font-weight: bold;
+}
+
+.banner p {
+  position: relative;
+}
+
+/* Lớp mờ */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 15.625rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 576px) {
+  .banner {
+    height: 10rem;
+    font-size: 2.3rem;
+  }
+  .overlay {
+    height: 10rem;
+  }
+}
+@media (min-width: 577px) and (max-width: 768px) {
+  .banner {
+    height: 12rem;
+    font-size: 3.5rem;
+  }
+  .overlay {
+    height: 12rem;
+  }
+}
+
+.promotion {
+  font-size: 1.875rem;
+  font-weight: lighter;
+}
+
+.title {
+  color: #f7941d;
+}
+
+.text-muted {
+  color: rgb(185, 181, 181);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.promo-event {
+  position: relative;
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 3px 6px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.promo-event:hover {
+  transform: scale(1.02);
+}
+
+.promo-box {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.promo-box:hover {
+  transform: scale(1.02);
+}
+
+.promo-box h4 {
+  color: #262262;
+  font-size: 1.5rem;
+}
+
+.promo-box p {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.promo-box p i {
+  font-size: 1rem;
+  color: #f7941d;
+  margin-right: 0.5rem;
+}

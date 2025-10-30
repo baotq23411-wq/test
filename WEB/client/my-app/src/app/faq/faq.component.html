@@ -1,0 +1,133 @@
+<!-- Banner Section -->
+<section
+  class="banner text-white text-center d-flex flex-column justify-content-center align-items-center p-5"
+>
+  <div class="overlay"></div>
+  <p class="mb-3 banner-title">Thông tin hỗ trợ</p>
+  <!-- Search Box -->
+  <div class="search-box d-flex align-items-center shadow rounded-pill mx-auto">
+    <i class="bi bi-search text-dark me-2"></i>
+    <input
+      type="text"
+      class="border-0 flex-grow-1"
+      placeholder="Tìm kiếm theo từ khóa chủ đề"
+    />
+  </div>
+</section>
+
+<!-- Topic Section -->
+<section class="topic container py-5">
+  <h3 class="topic-title mb-4">CÂU HỎI PHỔ BIẾN</h3>
+  <ul class="topic-list list-unstyled p-3 mb-4">
+    <li [class.active]="activeIndices[0]">
+      <a (click)="toggleDropdown(0, $event)"
+        >1. Làm thế nào để đổi lịch vé?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[0]"
+          [class.bi-chevron-down]="!activeIndices[0]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Bạn có thể đổi lịch bay bằng cách liên hệ với tổng đài hỗ trợ của
+        Airnova hoặc truy cập vào website Airnova.<br />
+        Việc thay đổi sẽ phụ thuộc vào điều kiện vé và có thể phát sinh phí
+        chênh lệch.
+      </div>
+    </li>
+    <li [class.active]="activeIndices[1]">
+      <a (click)="toggleDropdown(1, $event)"
+        >2. Tại sao nên đặt vé trực tiếp để đảm bảo an toàn?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[1]"
+          [class.bi-chevron-down]="!activeIndices[1]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Đặt vé trực tiếp qua Airnova giúp bạn tránh rủi ro lừa đảo từ bên thứ
+        ba.<br />
+        Hệ thống đặt vé chính thức đảm bảo giá vé minh bạch, chính sách hoàn hủy
+        rõ ràng và hỗ trợ nhanh chóng khi có vấn đề phát sinh.
+      </div>
+    </li>
+    <li [class.active]="activeIndices[2]">
+      <a (click)="toggleDropdown(2, $event)"
+        >3. Điều kiện và quy trình hủy vé, hoàn tiền như thế nào?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[2]"
+          [class.bi-chevron-down]="!activeIndices[2]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Điều kiện hoàn/hủy vé phụ thuộc vào loại vé và chính sách của hãng hàng
+        không.<br />
+        Bạn có thể yêu cầu hoàn/hủy qua Airnova, tuy nhiên, một số vé giá rẻ có
+        thể không được hoàn tiền hoặc chỉ được hoàn một phần.
+      </div>
+    </li>
+    <li [class.active]="activeIndices[3]">
+      <a (click)="toggleDropdown(3, $event)">
+        4. Có thể sửa đổi tên hành khách sau khi đặt vé không?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[3]"
+          [class.bi-chevron-down]="!activeIndices[3]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Một số hãng hàng không cho phép chỉnh sửa lỗi chính tả nhỏ trên tên vé,
+        nhưng không hỗ trợ thay đổi hoàn toàn tên hành khách.<br />
+        Bạn cần liên hệ Airnova càng sớm càng tốt để được hỗ trợ nếu cần sửa
+        thông tin.
+      </div>
+    </li>
+    <li [class.active]="activeIndices[4]">
+      <a (click)="toggleDropdown(4, $event)">
+        5. Tôi có thể mang bao nhiêu hành lý khi bay?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[4]"
+          [class.bi-chevron-down]="!activeIndices[4]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Mỗi hãng hàng không có quy định khác nhau về hành lý xách tay và ký
+        gửi.<br />
+        Bạn có thể kiểm tra quy định hành lý ngay trên website Airnova hoặc
+        trong email xác nhận vé.
+      </div>
+    </li>
+    <li [class.active]="activeIndices[5]">
+      <a (click)="toggleDropdown(5, $event)">
+        6. Tôi cần làm gì nếu chuyến bay bị thay đổi lịch trình?
+        <i
+          class="bi"
+          [class.bi-chevron-up]="activeIndices[5]"
+          [class.bi-chevron-down]="!activeIndices[5]"
+        ></i>
+      </a>
+      <div class="dropdown-content">
+        Nếu chuyến bay bị hoãn hoặc thay đổi lịch trình, Airnova sẽ thông báo
+        sớm nhất có thể qua email hoặc SMS.<br />
+        Bạn có thể liên hệ tổng đài hỗ trợ để biết thêm thông tin hoặc chọn
+        phương án thay thế phù hợp.
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- Contact Section -->
+<section class="contact container py-2 mb-4">
+  <h2 class="mb-3">Thông tin liên hệ</h2>
+  <div class="contact-content p-3">
+    Kết nối với đội ngũ Hỗ trợ Khách hàng của chúng tôi để được giải đáp thắc
+    mắc
+    <a href="/contact-info" class="info">tại đây</a>
+  </div>
+</section>
+
+<app-banner-bottom></app-banner-bottom>
+
+<app-footer></app-footer>

@@ -1,0 +1,36 @@
+<div class="container-fluid p-4">
+  <div class="row">
+    <div class="col-lg-4">
+      <app-user-toolbar></app-user-toolbar>
+    </div>
+    <div class="col-lg-8">
+      <div class="acc-point-container">
+        <h2 class="mb-3 fw-bold">Điểm thưởng của tôi</h2>
+        <div class="point-info">
+          <p>
+            <strong>Airnova Points:</strong>
+            {{ currentAccount?.diem_tich_luy | number }}
+          </p>
+          <p>
+            <strong>Điểm thưởng khả dụng:</strong>
+            {{ currentAccount?.diem_kha_dung | number }}
+          </p>
+          <ng-container *ngIf="membershipInfo">
+            <p *ngIf="membershipInfo.nextThreshold > 0">
+              <strong>Cần tích lũy thêm:</strong>
+              {{ membershipInfo.pointsNeeded | number }} điểm để đạt hạng
+              <strong>{{ membershipInfo.nextLevel }}</strong>
+            </p>
+            <p *ngIf="membershipInfo.nextThreshold === 0">
+              <strong
+                >Bạn đã đạt hạng cao nhất: {{ membershipInfo.level }}</strong
+              >
+            </p>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

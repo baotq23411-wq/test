@@ -1,0 +1,12 @@
+.acc-point-container {
+  max-width: 30rem;
+}
+
+.point-info p {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.point-info strong {
+  font-weight: 600;
+}

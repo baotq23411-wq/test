@@ -1,0 +1,41 @@
+/* Banner CSS */
+.banner {
+    position: relative;
+    text-align: center;
+    color: white;
+}
+.banner img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    filter: brightness(70%);
+    object-position: center top;
+}
+.banner h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5em;
+    font-weight: bold;
+}
+
+/* Content CSS */
+.content {
+    max-width: 90%;
+    margin: 3rem auto;
+    background: white;
+}
+.content p {
+    line-height: 1.6;
+    margin-top: 1.5rem;
+}
+
+.content-li {
+    line-height: 1.6;
+    margin-top: 1.5rem;
+}
+
+.content h4, h5 {
+    font-weight: bold;
+}

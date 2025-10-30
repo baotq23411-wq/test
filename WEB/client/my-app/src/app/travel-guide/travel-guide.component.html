@@ -1,0 +1,38 @@
+<div id="search-space">
+  <div class="pages-button d-flex justify-content-start mb-3">
+    <button
+      class="pages btn btn-light me-3"
+      [class.active]="isActive('/')"
+      [routerLink]="['/']"
+    >
+      <i class="bi bi-airplane"></i> Vé máy bay
+    </button>
+    <button
+      class="pages btn btn-light"
+      [class.active]="isActive('/travel-guide')"
+      [routerLink]="['/travel-guide']"
+    >
+      <i class="bi bi-map"></i> Cẩm nang du lịch
+    </button>
+  </div>
+  <div class="search-box">
+    <i class="bi bi-search"></i>
+    <input
+      type="text"
+      placeholder="Tìm kiếm theo từ khóa những bài viết truyền cảm hứng, điểm đến,..."
+    />
+  </div>
+</div>
+<div class="content-blog">
+  <app-blog-list></app-blog-list>
+  <div class="pagnition">
+    <a href=""><i class="bi bi-chevron-left fs-2"></i></a>
+    <a href=""><i class="bi bi-chevron-right fs-2"></i></a>
+  </div>
+</div>
+
+<app-reasons></app-reasons>
+
+<app-banner-bottom></app-banner-bottom>
+
+<app-footer></app-footer>

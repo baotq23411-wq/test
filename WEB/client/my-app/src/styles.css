@@ -1,0 +1,11 @@
+/* Nút Đăng xuất - Màu xám */
+.btn-grey {
+  background-color: grey !important; /* Màu xám */
+  color: white !important;
+}
+
+/* Nút Hủy - Màu đỏ */
+.btn-red {
+  background-color: red !important; /* Màu đỏ */
+  color: white !important;
+}

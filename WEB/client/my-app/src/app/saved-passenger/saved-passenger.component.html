@@ -1,0 +1,55 @@
+<div class="container-fluid p-4">
+  <div class="row">
+    <div class="col-lg-4">
+      <app-user-toolbar></app-user-toolbar>
+    </div>
+    <div class="col-lg-8">
+      <!-- Hiển thị tiêu đề nếu có hành khách -->
+      <div *ngIf="customers && customers.length > 0">
+        <h2 class="fw-bold mb-3">Danh sách hành khách</h2>
+      </div>
+      <div class="customer-list">
+        <div class="box-1" *ngFor="let customer of customers">
+          <div class="infor">
+            <p>
+              {{ customer.danh_xung }}. {{ customer.ho_hanh_khach }}
+              {{ customer.ten_hanh_khach }} - {{ customer.quoc_tich }}
+            </p>
+          </div>
+          <div *ngIf="!isVisibleEdit">
+            <button
+              style="color: #f7941d"
+              (click)="toggleVisibilityEdit(false, customer)"
+            >
+              Chỉnh sửa
+            </button>
+            <button (click)="removeCustomer(customer.ma_hanh_khach!)">
+              Gỡ bỏ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Thêm/Chỉnh sửa -->
+      <div *ngIf="isVisibleEdit">
+        <app-add-passenger
+          [editingCustomer]="editingCustomer"
+          (addPassenger)="addCustomer($event)"
+          (cancelEdit)="onCancelEdit()"
+        ></app-add-passenger>
+      </div>
+
+      <!-- Nút Thêm Hành Khách -->
+      <div class="addNewCust" *ngIf="!isVisibleEdit">
+        <button
+          class="btn btn-lg rounded-4 d-block mx-auto"
+          (click)="toggleVisibilityEdit(true)"
+        >
+          Thêm hành khách
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

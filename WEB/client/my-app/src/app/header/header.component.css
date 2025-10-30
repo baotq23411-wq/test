@@ -1,0 +1,182 @@
+/* Header chung */
+section {
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 0 30px;
+}
+a {
+  cursor: pointer;
+}
+.logo-header img {
+  max-height: 35px;
+  width: auto;
+}
+
+/* Navbar */
+.navbar-nav {
+  margin-left: auto;
+  display: flex;
+}
+
+.btn-login {
+  color: #262262;
+  border: 1px solid #262262;
+  background: none;
+  min-width: 120px;
+  text-align: center;
+}
+.btn-signup {
+  background-color: #262262;
+  color: white;
+  min-width: 120px;
+  text-align: center;
+}
+.btn-login:hover {
+  background-color: rgba(38, 34, 98, 0.1);
+  transition: background-color 0.1s ease-in-out;
+}
+.btn-login:active {
+  background-color: white;
+  color: #262262;
+  border: 1px solid #262262;
+}
+
+/* Dropdown Menu */
+.user-dropdown-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: #262262;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+.dropdown-toggle::after {
+  content: none !important;
+}
+
+.custom-dropdown {
+  border-radius: 10px;
+  min-width: 270px;
+  padding: 0;
+  overflow: hidden;
+}
+.dropdown-header {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+}
+.dropdown-header p {
+  color: white;
+  margin: 0 0 4px;
+}
+.dropdown-header p.member-tier {
+  font-size: 14px;
+}
+.white-section {
+  background-color: white;
+  padding: 5px 0;
+}
+.custom-dropdown .dropdown-item {
+  font-size: 16px;
+  color: black;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  font-weight: 500;
+}
+.custom-dropdown .dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.custom-icon {
+  font-size: 20px;
+  color: #f7941d;
+  margin-right: 10px;
+}
+
+/* Membership colors */
+.bronze {
+  background-color: #9d7454;
+}
+.silver {
+  background-color: #616161;
+}
+.gold {
+  background-color: #c8ab7a;
+}
+.platinum-20m {
+  background-color: #40444d;
+}
+.diamond {
+  background-color: #0c1a23;
+}
+
+/* Responsive styles */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 200px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+    z-index: 1050;
+  }
+  .navbar-nav {
+    display: block;
+    text-align: left;
+  }
+  .navbar-toggler {
+    position: relative;
+    z-index: 1050;
+  }
+  .dropdown-menu {
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .dropdown-item {
+    background-color: white;
+    padding: 0.5rem 0.6rem;
+  }
+  .dropdown-item:hover {
+    background-color: rgba(38, 34, 98, 0.1);
+  }
+}
+
+@media (max-width: 540px) {
+  .navbar-toggler {
+    padding: 5px 8px;
+  }
+  .navbar-collapse,
+  .dropdown {
+    width: 45%;
+  }
+  .user-dropdown-btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .custom-dropdown {
+    min-width: 180px;
+    border-radius: 8px;
+  }
+  .dropdown-item {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+  .custom-icon {
+    font-size: 14px;
+    margin-right: 5px;
+  }
+  .dropdown-header {
+    padding: 4px;
+    border-radius: 6px;
+  }
+}

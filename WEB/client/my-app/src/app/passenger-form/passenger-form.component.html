@@ -1,0 +1,492 @@
+<!-- Header -->
+<div id="header">
+  <div class="hook">
+    <h3>Hoàn tất thông tin để đặt vé nhanh chóng!</h3>
+  </div>
+  <div class="step">
+    <p class="active-step">1. Chi tiết chuyến đi của bạn</p>
+    <i class="bi bi-arrow-right"></i>
+    <p>2. Thanh toán</p>
+  </div>
+</div>
+
+<div class="row p-4">
+  <!-- Phần bên trái: Form thông tin liên hệ và nhập thông tin hành khách -->
+  <div class="col-lg-8 col-md-7 order-2 order-md-1 order-lg-1">
+    <!-- Form chính -->
+    <form [formGroup]="passengerForm" (ngSubmit)="onSubmit()">
+      <!-- Thông tin liên hệ -->
+      <div class="title">
+        <h3 class="fw-bold">Thông tin liên hệ (nhận vé/phiếu thanh toán)</h3>
+      </div>
+      <div class="contact-info form-container" formGroupName="contact">
+        <div class="direction h5">
+          <i class="bi bi-person"></i
+          >{{ passengerForm.get("contact.ho_ten")?.value || "Khách hàng" }}
+        </div>
+        <div class="row mt-3">
+          <div class="col-lg-4 col-12 form-group">
+            <label for="ho_ten" class="form-label">
+              Họ và tên<span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="ho_ten"
+              formControlName="ho_ten"
+              class="form-control"
+              placeholder="Nhập họ và tên"
+              required
+            />
+            <small
+              *ngIf="passengerForm.get('contact.ho_ten')?.touched && passengerForm.get('contact.ho_ten')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập họ và tên.
+            </small>
+            <small
+              *ngIf="passengerForm.get('contact.ho_ten')?.touched && passengerForm.get('contact.ho_ten')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Họ và tên chỉ bao gồm chữ và khoảng trắng.
+            </small>
+          </div>
+          <div class="col-lg-4 col-12 form-group">
+            <label for="phone" class="form-label">
+              Số điện thoại<span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="phone"
+              formControlName="phone"
+              class="form-control"
+              placeholder="Nhập số điện thoại"
+              (input)="formatPhoneNumber()"
+              required
+            />
+            <small
+              *ngIf="passengerForm.get('contact.phone')?.touched && passengerForm.get('contact.phone')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập số điện thoại.
+            </small>
+            <small
+              *ngIf="passengerForm.get('contact.phone')?.touched && passengerForm.get('contact.phone')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Số điện thoại không hợp lệ.
+            </small>
+          </div>
+          <div class="col-lg-4 col-12 form-group">
+            <label for="email" class="form-label">
+              Email<span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              placeholder="Nhập email"
+              required
+            />
+            <small
+              *ngIf="passengerForm.get('contact.email')?.touched && passengerForm.get('contact.email')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập email.
+            </small>
+            <small
+              *ngIf="passengerForm.get('contact.email')?.touched && passengerForm.get('contact.email')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Email không hợp lệ.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="title">
+        <h3 class="fw-bold">Thông tin hành khách</h3>
+      </div>
+      <!-- Thông tin hành khách -->
+      <div class="passenger-info form-container">
+        <!-- Form Array: Người lớn -->
+        <div formArrayName="adults">
+          <div
+            *ngFor="let adult of adults.controls; let i = index"
+            [formGroupName]="i"
+            class="passenger-item"
+          >
+            <div
+              class="header-row mb-3"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <h4 class="fw-bold">Người lớn {{ i + 1 }}</h4>
+              <button
+                type="button"
+                class="btn btn-sm"
+                (click)="savePassenger('adult', i)"
+              >
+                Lưu hành khách
+              </button>
+            </div>
+            <select
+              class="form-select"
+              (change)="onSelectSavedPassenger('adult', i, $event)"
+            >
+              <option value="">Chọn hành khách đã lưu</option>
+              <option
+                *ngFor="let p of getAvailablePassengers('adult', i)"
+                [value]="p.ma_hanh_khach"
+              >
+                {{ p.ho_hanh_khach }} {{ p.ten_hanh_khach }}
+              </option>
+            </select>
+            <label class="form-label">Danh xưng</label>
+            <select
+              formControlName="danh_xung"
+              class="form-select"
+              required
+            >
+              <option value="" hidden>Chọn danh xưng</option>
+              <option value="Mr">Ông (Mr.)</option>
+              <option value="Mrs">Bà (Mrs.)</option>
+              <option value="Ms">Cô (Ms.)</option>
+            </select>
+            <small
+              *ngIf="adult.get('danh_xung')?.touched && adult.get('danh_xung')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng chọn danh xưng.
+            </small>
+            <label class="form-label">Họ</label>
+            <input
+              type="text"
+              formControlName="ho"
+              class="form-control"
+              placeholder="Nhập họ"
+              required
+            />
+            <small
+              *ngIf="adult.get('ho')?.touched && adult.get('ho')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập họ.
+            </small>
+            <small
+              *ngIf="adult.get('ho')?.touched && adult.get('ho')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Họ chỉ bao gồm chữ và khoảng trắng.
+            </small>
+            <label class="form-label">Tên</label>
+            <input
+              type="text"
+              formControlName="ten"
+              class="form-control"
+              placeholder="Nhập tên"
+              required
+            />
+            <small
+              *ngIf="adult.get('ten')?.touched && adult.get('ten')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập tên.
+            </small>
+            <small
+              *ngIf="adult.get('ten')?.touched && adult.get('ten')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Tên chỉ bao gồm chữ và khoảng trắng.
+            </small>
+            <label class="form-label">Ngày sinh</label>
+            <input
+              type="date"
+              formControlName="birthDate"
+              class="form-control"
+              required
+            />
+            <small
+              *ngIf="adult.get('birthDate')?.touched && adult.get('birthDate')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập ngày sinh.
+            </small>
+            <small
+              *ngIf="adult.get('birthDate')?.touched && adult.get('birthDate')?.errors?.['adultAge']"
+              class="text-danger"
+            >
+              Người lớn phải đủ 12 tuổi.
+            </small>
+            <label class="form-label">Quốc tịch</label>
+            <select
+              class="form-select"
+              formControlName="quoc_tich"
+              required
+            >
+              <option value="" disabled hidden>Chọn quốc tịch</option>
+              <option value="Việt Nam">Việt Nam</option>
+              <option value="Hoa Kỳ">Hoa Kỳ</option>
+              <option value="Anh">Anh</option>
+              <option value="Trung Quốc">Trung Quốc</option>
+            </select>
+            <small
+              *ngIf="adult.get('quoc_tich')?.touched && adult.get('quoc_tich')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng chọn quốc tịch.
+            </small>
+            <!-- Trường số điện thoại (không bắt buộc) -->
+            <label class="form-label">Số điện thoại</label>
+            <input
+              type="tel"
+              formControlName="phone"
+              class="form-control"
+              placeholder="Nhập số điện thoại (nếu có)"
+              (input)="formatPhone('adults', i)"
+            />
+            <small
+              *ngIf="adult.get('phone')?.touched && adult.get('phone')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Số điện thoại không hợp lệ.
+            </small>
+          </div>
+        </div>
+
+        <!-- Form Array: Trẻ em (nếu có) -->
+        <div formArrayName="children" *ngIf="childCount > 0">
+          <div
+            *ngFor="let child of children.controls; let j = index"
+            [formGroupName]="j"
+            class="passenger-item"
+          >
+            <div
+              class="header-row mb-3"
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <h4 class="fw-bold">Trẻ em {{ j + 1 }}</h4>
+              <button
+                type="button"
+                class="btn btn-sm"
+                (click)="savePassenger('child', j)"
+              >
+                Lưu hành khách
+              </button>
+            </div>
+            <select
+              class="form-select"
+              (change)="onSelectSavedPassenger('child', j, $event)"
+            >
+              <option value="">Chọn hành khách đã lưu</option>
+              <option
+                *ngFor="let p of getAvailablePassengers('child', j)"
+                [value]="p.ma_hanh_khach"
+              >
+                {{ p.ho_hanh_khach }} {{ p.ten_hanh_khach }}
+              </option>
+            </select>
+            <label class="form-label">Danh xưng</label>
+            <select
+              formControlName="danh_xung"
+              class="form-select"
+              required
+            >
+              <option value="" hidden>Chọn danh xưng</option>
+              <option value="Mr">Ông (Mr.)</option>
+              <option value="Mrs">Bà (Mrs.)</option>
+              <option value="Ms">Cô (Ms.)</option>
+            </select>
+            <small
+              *ngIf="child.get('danh_xung')?.touched && child.get('danh_xung')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng chọn danh xưng.
+            </small>
+            <label class="form-label">Họ</label>
+            <input
+              type="text"
+              formControlName="ho"
+              class="form-control"
+              placeholder="Nhập họ"
+              required
+            />
+            <small
+              *ngIf="child.get('ho')?.touched && child.get('ho')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập họ.
+            </small>
+            <small
+              *ngIf="child.get('ho')?.touched && child.get('ho')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Họ chỉ bao gồm chữ và khoảng trắng.
+            </small>
+            <label class="form-label">Tên</label>
+            <input
+              type="text"
+              formControlName="ten"
+              class="form-control"
+              placeholder="Nhập tên"
+              required
+            />
+            <small
+              *ngIf="child.get('ten')?.touched && child.get('ten')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập tên.
+            </small>
+            <small
+              *ngIf="child.get('ten')?.touched && child.get('ten')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Tên chỉ bao gồm chữ và khoảng trắng.
+            </small>
+            <label class="form-label">Ngày sinh</label>
+            <input
+              type="date"
+              formControlName="birthDate"
+              class="form-control"
+              required
+            />
+            <small
+              *ngIf="child.get('birthDate')?.touched && child.get('birthDate')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập ngày sinh.
+            </small>
+            <small
+              *ngIf="child.get('birthDate')?.touched && child.get('birthDate')?.errors?.['childAge']"
+              class="text-danger"
+            >
+              Trẻ em phải nhỏ hơn 12 tuổi và lớn hơn 2 tuổi.
+            </small>
+            <label class="form-label">Quốc tịch</label>
+            <select
+              class="form-select"
+              formControlName="quoc_tich"
+              required
+            >
+              <option value="" disabled hidden>Chọn quốc tịch</option>
+              <option value="Việt Nam">Việt Nam</option>
+              <option value="Hoa Kỳ">Hoa Kỳ</option>
+              <option value="Anh">Anh</option>
+              <option value="Trung Quốc">Trung Quốc</option>
+            </select>
+            <small
+              *ngIf="child.get('quoc_tich')?.touched && child.get('quoc_tich')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng chọn quốc tịch.
+            </small>
+            <!-- Trường số điện thoại (không bắt buộc) -->
+            <label class="form-label">Số điện thoại</label>
+            <input
+              type="tel"
+              formControlName="phone"
+              class="form-control"
+              placeholder="Nhập số điện thoại (nếu có)"
+              (input)="formatPhone('children', j)"
+            />
+            <small
+              *ngIf="child.get('phone')?.touched && child.get('phone')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Số điện thoại không hợp lệ.
+            </small>
+          </div>
+        </div>
+
+        <!-- Hiển thị thông tin em bé nếu có -->
+        <div *ngIf="infantCount > 0" class="infant-summary">
+          <h4>Em bé: {{ infantCount }}</h4>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-lg rounded-4 d-block mx-auto mt-3">
+        Tiếp tục
+      </button>
+    </form>
+  </div>
+
+  <!-- Phần bên phải: Tóm tắt chuyến bay -->
+  <div class="col-lg-4 col-md-5 order-1 order-md-2 order-lg-2 mb-3">
+    <div class="flight-summary rounded-4 shadow">
+      <div class="summary-header p-2">
+        <h5 class="bi bi-airplane-engines-fill text-center">
+          Tóm tắt vé máy bay
+        </h5>
+      </div>
+      <div class="summary-content">
+        <!-- Logo & tên hãng hàng không -->
+        <div class="mb-3">
+          <img
+            [src]="
+              airlineLogoMapping[flight?.hang_hang_khong] ||
+              'assets/default.png'
+            "
+            alt="{{ flight?.hang_hang_khong }}"
+            style="width: 40px; margin-right: 5px"
+          />
+          <strong>{{ flight?.hang_hang_khong }}</strong>
+        </div>
+        <!-- Thời gian & địa điểm -->
+        <div class="time-about">
+          <div class="time-location">
+            <div class="time">{{ flight?.gio_cat_canh | date : "HH:mm" }}</div>
+            <div class="date">
+              {{ getVietnameseDate(flight?.gio_cat_canh) }}
+            </div>
+            <div class="location">
+              {{
+                airportDisplayMapping[flight?.departure] || flight?.departure
+              }}
+            </div>
+          </div>
+          <div class="flight-duration">
+            <div class="duration">{{ getDuration(flight) }}</div>
+            <div class="line"></div>
+            <div class="direct">{{ flight?.chang_bay }}</div>
+          </div>
+          <div class="time-location">
+            <div class="time">{{ flight?.gio_ha_canh | date : "HH:mm" }}</div>
+            <div class="date">{{ getVietnameseDate(flight?.gio_ha_canh) }}</div>
+            <div class="location">
+              {{ airportDisplayMapping[flight?.arrival] || flight?.arrival }}
+            </div>
+          </div>
+        </div>
+        <hr />
+        <!-- Tính tiền: chỉ hiển thị dòng trẻ em hoặc em bé nếu số lượng > 0 -->
+        <div class="calculate">
+          <div class="calculate-row">
+            <span>Người lớn (x{{ adultCount }}):</span>
+            <span>{{ flight?.gia_ghe | number }} VND</span>
+          </div>
+          <div class="calculate-row" *ngIf="childCount > 0">
+            <span>Trẻ em (x{{ childCount }}):</span>
+            <span>{{ flight?.gia_ghe * 0.9 | number }} VND</span>
+          </div>
+          <div class="calculate-row" *ngIf="infantCount > 0">
+            <span>Em bé (x{{ infantCount }}):</span>
+            <span>{{ flight?.gia_ghe * 0.1 | number }} VND</span>
+          </div>
+        </div>
+        <div class="total">
+          <h3>Thanh toán</h3>
+          <h3>{{ totalPrice | number }} VND</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

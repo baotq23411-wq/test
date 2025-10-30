@@ -1,0 +1,94 @@
+<!-- Banner -->
+<section class="banner text-center text-white p-5">
+  <div class="overlay"></div>
+  <p>Thông tin liên hệ</p>
+</section>
+
+<!-- Contact Section -->
+<div class="contact container py-5">
+  <h3 class="contact-title">LIÊN HỆ HỖ TRỢ</h3>
+
+  <div class="contact-section">
+    <div class="contact-form">
+      <h3>Chúng tôi có thể giúp gì cho bạn?</h3>
+      <div class="contact-options">
+        <div class="contact-option">
+          <div
+            class="option-link form-dropdown"
+            [class.active]="isFormOpen"
+            (click)="toggleForm()"
+          >
+            Gửi câu hỏi thông qua biểu mẫu
+          </div>
+          <div class="dropdown-content form-content" [class.show]="isFormOpen">
+            <div class="contact-form-content">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Nhập email của bạn"
+                />
+              </div>
+              <div class="form-group">
+                <label for="question">Bạn cần hỗ trợ gì?</label>
+                <textarea
+                  id="question"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Nhập nội dung cần hỗ trợ"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-option">
+          <div
+            class="option-link contact-dropdown"
+            [class.active]="isDropdownOpen"
+            (click)="toggleDropdown()"
+          >
+            Liên hệ đội ngũ tư vấn qua Số điện thoại/Email
+          </div>
+          <div class="dropdown-content" [class.show]="isDropdownOpen">
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="icon-wrapper">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="contact-number">1800-555-464</div>
+                <div class="contact-text">
+                  Gọi cho bộ phận<br />
+                  Chăm sóc khách hàng
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="icon-wrapper">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div class="contact-number">airnova&#64;sky.com</div>
+                <div class="contact-text">
+                  Gửi thư cho bộ phận<br />
+                  Chăm sóc khách hàng
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Section -->
+<section class="topic container py-2">
+  <h2>Chủ đề phổ biến</h2>
+  <div class="topic-content p-3">
+    Xem các chủ đề phổ biến <a href="/faq" class="hot-topic">tại đây</a>
+  </div>
+</section>
+
+<app-banner-bottom></app-banner-bottom>
+
+<app-footer></app-footer>

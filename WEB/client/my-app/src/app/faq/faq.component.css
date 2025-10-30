@@ -1,0 +1,172 @@
+.banner {
+  background-image: url("/assets/background-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 15.625rem;
+}
+
+.banner p {
+  font-size: 4.375rem;
+  font-weight: bold;
+  position: relative;
+}
+
+/* Lớp mờ */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 15.625rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.search-box {
+  background: #fff;
+  padding: 0.625rem 1rem;
+  border-radius: 1.5625rem;
+  width: 100%;
+  max-width: 37.5rem; /* Kích thước tối đa trên màn hình lớn */
+  position: relative;
+  margin: 0 auto; /* Căn giữa thanh tìm kiếm */
+}
+
+.search-box i {
+  color: black;
+}
+
+.search-box input {
+  font-weight: 300;
+  border: none;
+  outline: none;
+}
+
+.topic-title {
+  color: #f7941d;
+  font-size: clamp(1.5rem, 5vw + 1rem, 1.8rem);
+}
+
+.topic-list {
+  font-size: 1.5rem;
+}
+
+.topic-list li {
+  border-bottom: 0.06rem solid #ddd;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.topic-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  transition: all 0.3s ease;
+  font-weight: 400;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+}
+
+.topic-list a:hover {
+  background-color: #d9d9d9;
+}
+
+.topic-list li.active a {
+  background-color: #f7941d;
+  color: black;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.dropdown-content {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 1rem;
+  margin-top: 0.5rem;
+  color: black;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  transition: all 0.3s ease-in-out;
+}
+
+.topic-list li.active .dropdown-content {
+  max-height: 500px;
+  padding: 1rem;
+}
+
+.contact {
+  font-size: 1.875rem;
+  font-weight: 300;
+}
+
+.contact-content {
+  font-size: 1.5rem;
+}
+
+.info {
+  color: black;
+  font-weight: bolder;
+  text-decoration: none;
+}
+
+.info:hover {
+  color: #f7941d;
+}
+
+@media (max-width: 576px) {
+  .banner {
+    height: 11rem;
+  }
+  .banner p {
+    font-size: 2.2rem;
+  }
+  .search-box {
+    padding: 0.5rem 0.75rem;
+    border-radius: 1.25rem;
+  }
+  .search-box input {
+    font-size: 0.9rem;
+  }
+  .search-box input::placeholder {
+    font-size: 0.75rem;
+  }
+  .topic-list {
+    font-size: 1.2rem;
+  }
+  .dropdown-content {
+    font-size: 1rem;
+  }
+  .contact {
+    font-size: 1.5rem;
+  }
+  .contact-content {
+    font-size: 1.2rem;
+  }
+  .overlay {
+    height: 11rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .banner {
+    height: 12rem;
+  }
+  .banner p {
+    font-size: 3.5rem;
+  }
+  .topic-list {
+    font-size: 1.3rem;
+  }
+  .dropdown-content {
+    font-size: 1.1rem;
+  }
+  .contact {
+    font-size: 1.7rem;
+  }
+  .contact-content {
+    font-size: 1.3rem;
+  }
+  .overlay {
+    height: 12rem;
+  }
+}

@@ -1,0 +1,137 @@
+/* Header CSS */
+body {
+    font-family: Arial, sans-serif;
+}
+.header {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 0px 30px;
+}
+.logo-header img {
+    max-height: 35px;
+    width: auto;
+}
+.navbar-nav {
+    margin-left: auto; 
+    margin-right: 0; 
+    display: flex;
+}
+.btn-login {
+    color: #262262;
+    border: 1px solid #262262;
+    background: none;
+}
+.btn-signup {
+    background-color: #262262;
+    color: white;
+}
+.dropdown-toggle::after {
+    display: none; 
+}
+.btn-login,
+.btn-signup {
+    min-width: 120px; 
+    text-align: center;
+}
+.btn-login:hover {
+    background-color: rgba(38, 34, 98, 0.1); 
+    color: #262262; 
+    transition: background-color 0.1s ease-in-out;
+}
+.btn-login:active {
+    transition: background-color 0.1s ease-in;
+    background-color: white;
+    color: #262262; 
+    border: 1px solid #262262; 
+}
+.dropdown-item:active {
+    background-color: #262262 !important;
+    color: white !important;
+}
+/* Style cho nút dropdown */
+.user-dropdown-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #262262;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+}
+.user-dropdown-btn i {
+    font-size: 18px;
+}
+
+/* Style cho dropdown menu */
+.user-dropdown-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #262262;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+}
+
+.custom-dropdown {
+    border-radius: 10px;
+    min-width: 270px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.brown-header {
+    background-color: #9D7454;
+    padding: 10px 15px;
+}
+
+.brown-header p {
+    color: white;
+    font-size: 18px;
+}
+
+.white-section {
+    background-color: white;
+    padding: 5px 0;
+}
+
+.custom-dropdown .dropdown-item {
+    font-size: 16px;
+    color: black;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+}
+.custom-dropdown .dropdown-item:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.custom-icon {
+    font-size: 20px;
+    color: #F7941D;
+    margin-right: 10px;
+}
+.brown-header {
+    background-color: #a57143; 
+    padding: 12px; 
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brown-header p.fw-bold {
+    font-size: 20px; 
+    margin-bottom: 4px; 
+}
+
+.brown-header p.member-tier {
+    font-size: 14px; 
+    color: white; 
+    white-space: normal; 
+    word-wrap: break-word; 
+}

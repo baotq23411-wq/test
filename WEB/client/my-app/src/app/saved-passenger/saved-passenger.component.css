@@ -1,0 +1,46 @@
+/* DANH SÁCH HÀNH KHÁCH */
+.box-1 {
+  border-radius: 8px;
+  padding: 20px;
+  background-color: white;
+  max-width: 90%;
+  margin: 20px auto;
+  box-shadow: 3px 6px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+}
+.box-1 p {
+  font-size: 16px;
+  margin: 0;
+  font-weight: bold;
+}
+.infor {
+  display: flex;
+  align-items: center;
+}
+.customer-list button {
+  border: none;
+  background: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 20px;
+  font-weight: bold;
+}
+.customer-list button:hover {
+  text-decoration: underline;
+}
+.btn {
+  font-size: 1rem;
+  color: white;
+  background-color: #f7941d;
+  font-weight: bold;
+}
+.btn:hover {
+  background-color: #e5830f;
+}
+.btn:active {
+  background: transparent;
+  border: 1px solid #f7941d;
+  color: #f7941d;
+}

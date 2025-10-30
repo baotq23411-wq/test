@@ -1,0 +1,41 @@
+<!-- Promotion Section -->
+<div class="promotion container py-5">
+  <h3 class="title">CHƯƠNG TRÌNH ƯU ĐÃI</h3>
+  <div class="pt-4">
+    <p class="text-muted px-5 m-1">
+      Ưu đãi lên tới 50% cho vé máy bay, khách sạn và vé vui chơi
+    </p>
+    <img
+      src="/assets/Quang-cao-2.jpg"
+      srcset="
+        /assets/Quang-cao-2.jpg  600w,
+        /assets/Quang-cao-2.jpg 1200w,
+        /assets/Quang-cao-2.jpg 1800w
+      "
+      sizes="(max-width: 600px) 100vw, 
+                   (max-width: 1200px) 75vw, 
+                   50vw"
+      alt="banner"
+      class="promo-event"
+      [routerLink]="['/promotions']"
+    />
+  </div>
+
+  <div class="pt-4">
+    <p class="text-muted px-5 m-1">Coupon giảm đến 1 TRIỆU VNĐ</p>
+    <img
+      src="/assets/Quang-cao.jpg"
+      srcset="
+        /assets/Quang-cao.jpg  600w,
+        /assets/Quang-cao.jpg 1200w,
+        /assets/Quang-cao.jpg 1800w
+      "
+      sizes="(max-width: 600px) 100vw, 
+           (max-width: 1200px) 75vw, 
+           50vw"
+      alt="banner"
+      class="promo-event"
+      [routerLink]="['/promotions']"
+    />
+  </div>
+</div>

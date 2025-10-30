@@ -1,0 +1,428 @@
+<!-- Header hiển thị thông tin tìm kiếm -->
+<div class="header">
+  <div class="search-info">
+    <div>
+      <div class="arrive">
+        <p>{{ airportDisplayMapping[departureAirport] || departureAirport }}</p>
+        <i class="bi bi-arrow-right" id="icon"></i>
+        <p>{{ airportDisplayMapping[arrivalAirport] || arrivalAirport }}</p>
+      </div>
+      <div class="time">
+        <p>{{ getVietnameseDate(departureDate) }}</p>
+        <p>|</p>
+        <p>
+          {{ adultCount }} người lớn, {{ childCount }} trẻ em,
+          {{ infantCount }} em bé
+        </p>
+        <p>|</p>
+        <p>{{ seatClass }}</p>
+      </div>
+    </div>
+    <div class="changeSearch">
+      <a href="javascript:void(0)" (click)="openSearchPopup()">Đổi tìm kiếm</a>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal Thay đổi tìm kiếm -->
+<div
+  class="modal fade show d-block"
+  tabindex="-1"
+  role="dialog"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+  *ngIf="isSearchPopupOpen"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content" style="max-height: 90vh; overflow-y: auto">
+      <div class="modal-header">
+        <h3 class="modal-title">Thay đổi tìm kiếm</h3>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeSearchPopup()"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="updateSearch()">
+          <div class="mb-3">
+            <label for="popup-departure" class="form-label">Sân bay đi:</label>
+            <select
+              id="popup-departure"
+              class="form-select"
+              [(ngModel)]="popupSearch.departure"
+              name="departure"
+              required
+            >
+              <option value="SGN">TP.HCM (SGN)</option>
+              <option value="HAN">Hà Nội (HAN)</option>
+              <option value="DAD">Đà Nẵng (DAD)</option>
+              <option value="CXR">Cam Ranh (CXR)</option>
+              <option value="PQC">Phú Quốc (PQC)</option>
+              <option value="HPH">Cát Bi (HPH)</option>
+              <option value="VDO">Vân Đồn (VDO)</option>
+              <option value="HUI">Phú Bài (HUI)</option>
+              <option value="DLI">Liên Khương (DLI)</option>
+              <option value="THD">Thọ Xuân (THD)</option>
+              <option value="VCA">Cần Thơ (VCA)</option>
+              <option value="DIN">Điện Biên Phủ (DIN)</option>
+              <option value="VII">Vinh (VII)</option>
+              <option value="VDH">Đồng Hới (VDH)</option>
+              <option value="TBB">Tuy Hòa (TBB)</option>
+              <option value="VCL">Chu Lai (VCL)</option>
+              <option value="PXU">Pleiku (PXU)</option>
+              <option value="BMV">Buôn Ma Thuột (BMV)</option>
+              <option value="VKG">Rạch Giá (VKG)</option>
+              <option value="CAH">Cà Mau (CAH)</option>
+              <option value="VCS">Côn Đảo (VCS)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="popup-arrival" class="form-label">Sân bay đến:</label>
+            <select
+              id="popup-arrival"
+              class="form-select"
+              [(ngModel)]="popupSearch.arrival"
+              name="arrival"
+              required
+            >
+              <option value="SGN">TP.HCM (SGN)</option>
+              <option value="HAN">Hà Nội (HAN)</option>
+              <option value="DAD">Đà Nẵng (DAD)</option>
+              <option value="CXR">Cam Ranh (CXR)</option>
+              <option value="PQC">Phú Quốc (PQC)</option>
+              <option value="HPH">Cát Bi (HPH)</option>
+              <option value="VDO">Vân Đồn (VDO)</option>
+              <option value="HUI">Phú Bài (HUI)</option>
+              <option value="DLI">Liên Khương (DLI)</option>
+              <option value="THD">Thọ Xuân (THD)</option>
+              <option value="VCA">Cần Thơ (VCA)</option>
+              <option value="DIN">Điện Biên Phủ (DIN)</option>
+              <option value="VII">Vinh (VII)</option>
+              <option value="VDH">Đồng Hới (VDH)</option>
+              <option value="TBB">Tuy Hòa (TBB)</option>
+              <option value="VCL">Chu Lai (VCL)</option>
+              <option value="PXU">Pleiku (PXU)</option>
+              <option value="BMV">Buôn Ma Thuột (BMV)</option>
+              <option value="VKG">Rạch Giá (VKG)</option>
+              <option value="CAH">Cà Mau (CAH)</option>
+              <option value="VCS">Côn Đảo (VCS)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="popup-date" class="form-label">Ngày khởi hành:</label>
+            <input
+              type="date"
+              id="popup-date"
+              class="form-control"
+              [(ngModel)]="popupSearch.departureDate"
+              name="departureDate"
+              required
+            />
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <label for="popup-adult" class="form-label">Người lớn:</label>
+              <input
+                type="number"
+                id="popup-adult"
+                class="form-control"
+                min="1"
+                [(ngModel)]="popupSearch.adultCount"
+                name="adultCount"
+                required
+              />
+            </div>
+            <div class="col">
+              <label for="popup-child" class="form-label">Trẻ em:</label>
+              <input
+                type="number"
+                id="popup-child"
+                class="form-control"
+                min="0"
+                [(ngModel)]="popupSearch.childCount"
+                name="childCount"
+                required
+              />
+            </div>
+            <div class="col">
+              <label for="popup-infant" class="form-label">Em bé:</label>
+              <input
+                type="number"
+                id="popup-infant"
+                class="form-control"
+                min="0"
+                [(ngModel)]="popupSearch.infantCount"
+                name="infantCount"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="popup-seatClass" class="form-label">Hạng ghế:</label>
+            <select
+              id="popup-seatClass"
+              class="form-select"
+              [(ngModel)]="popupSearch.seatClass"
+              name="seatClass"
+              required
+            >
+              <option value="Phổ thông">Phổ thông</option>
+              <option value="Thương gia">Thương gia</option>
+            </select>
+          </div>
+          <div class="modal-actions d-flex justify-content-end">
+            <button type="submit" class="btn btn-save me-2">Lưu</button>
+            <button
+              type="button"
+              class="btn btn-cancel"
+              (click)="closeSearchPopup()"
+            >
+              Hủy
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="filter">
+    <h3>Bộ lọc</h3>
+    <!-- Bộ lọc loại chuyến bay -->
+    <div class="stop">
+      <input
+        type="checkbox"
+        id="non-stop"
+        class="form-check-input me-3"
+        (change)="toggleStopFilter('Bay thẳng', $event)"
+      />
+      <label for="non-stop">Bay thẳng</label>
+      <br />
+      <input
+        type="checkbox"
+        id="one-stop"
+        class="form-check-input me-3"
+        (change)="toggleStopFilter('1 trạm dừng', $event)"
+      />
+      <label for="one-stop">1 trạm dừng</label>
+      <br />
+      <input
+        type="checkbox"
+        id="many-stop"
+        class="form-check-input me-3"
+        (change)="toggleStopFilter('2+ trạm dừng', $event)"
+      />
+      <label for="many-stop">2+ trạm dừng</label>
+    </div>
+    <hr />
+    <!-- Bộ lọc hãng hàng không -->
+    <div class="airplane">
+      <h3>Hãng hàng không</h3>
+      <input
+        type="checkbox"
+        id="BambooAirway"
+        class="form-check-input me-3"
+        (change)="toggleAirlineFilter('Bamboo Airways', $event)"
+      />
+      <label for="BambooAirway">
+        <img src="/assets/bamboo.png" alt="bambooLogo" width="30px" /> Bamboo
+        Airway
+      </label>
+      <br />
+      <input
+        type="checkbox"
+        id="VietnamAirline"
+        class="form-check-input me-3"
+        (change)="toggleAirlineFilter('Vietnam Airlines', $event)"
+      />
+      <label for="VietnamAirline">
+        <img src="/assets/vnairline.png" alt="VNairlineLogo" width="30px" />
+        Vietnam Airline
+      </label>
+      <br />
+      <input
+        type="checkbox"
+        id="VietjetAir"
+        class="form-check-input me-3"
+        (change)="toggleAirlineFilter('VietJet Air', $event)"
+      />
+      <label for="VietjetAir">
+        <img src="/assets/vietjet.png" alt="VietjetAirLogo" width="30px" />
+        VietJet Air
+      </label>
+    </div>
+    <hr />
+    <!-- Bộ lọc sắp xếp theo giá vé -->
+    <div class="search-price">
+      <h3>Giá vé</h3>
+      <select
+        name="priceOrder"
+        id="priceOrder"
+        class="form-select"
+        (change)="onSortPrice($event)"
+      >
+        <option value="none">Không sắp xếp</option>
+        <option value="asc">Từ thấp đến cao</option>
+        <option value="desc">Từ cao đến thấp</option>
+      </select>
+    </div>
+    <hr />
+    <!-- Bộ lọc giờ cất cánh -->
+    <div class="take-off-time">
+      <h3>Giờ cất cánh</h3>
+      <input
+        type="checkbox"
+        id="1st-quarter-1"
+        class="form-check-input me-3"
+        (change)="toggleTakeOffFilter('00:00 - 05:59', $event)"
+      />
+      <label for="1st-quarter-1">00:00 - 05:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="2nd-quarter-1"
+        class="form-check-input me-3"
+        (change)="toggleTakeOffFilter('06:00 - 11:59', $event)"
+      />
+      <label for="2nd-quarter-1">06:00 - 11:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="3rd-quarter-1"
+        class="form-check-input me-3"
+        (change)="toggleTakeOffFilter('12:00 - 17:59', $event)"
+      />
+      <label for="3rd-quarter-1">12:00 - 17:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="last-quarter-1"
+        class="form-check-input me-3"
+        (change)="toggleTakeOffFilter('18:00 - 23:59', $event)"
+      />
+      <label for="last-quarter-1">18:00 - 23:59</label>
+      <br />
+    </div>
+    <hr />
+    <!-- Bộ lọc giờ hạ cánh -->
+    <div class="landing-time">
+      <h3>Giờ hạ cánh</h3>
+      <input
+        type="checkbox"
+        id="1st-quarter-2"
+        class="form-check-input me-3"
+        (change)="toggleLandingFilter('00:00 - 05:59', $event)"
+      />
+      <label for="1st-quarter-2">00:00 - 05:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="2nd-quarter-2"
+        class="form-check-input me-3"
+        (change)="toggleLandingFilter('06:00 - 11:59', $event)"
+      />
+      <label for="2nd-quarter-2">06:00 - 11:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="3rd-quarter-2"
+        class="form-check-input me-3"
+        (change)="toggleLandingFilter('12:00 - 17:59', $event)"
+      />
+      <label for="3rd-quarter-2">12:00 - 17:59</label>
+      <br />
+      <input
+        type="checkbox"
+        id="last-quarter-2"
+        class="form-check-input me-3"
+        (change)="toggleLandingFilter('18:00 - 23:59', $event)"
+      />
+      <label for="last-quarter-2">18:00 - 23:59</label>
+      <br />
+    </div>
+  </div>
+
+  <div class="flightList">
+    <h3>Danh sách chuyến bay</h3>
+    <div *ngIf="message; else flightListBlock">
+      <p class="h5 fw-bold text-danger text-center">{{ message }}</p>
+    </div>
+    <ng-template #flightListBlock>
+      <div *ngFor="let flight of filteredFlights" class="flight1">
+        <div class="left">
+          <div class="logoFlight">
+            <img
+              [src]="
+                airlineLogoMapping[flight.hang_hang_khong] ||
+                'assets/default.png'
+              "
+              alt="{{ flight.hang_hang_khong }}"
+              style="width: 35px"
+            />
+            <p>{{ flight.hang_hang_khong }}</p>
+          </div>
+          <div class="time-about">
+            <p>
+              <strong>{{ flight.gio_cat_canh | date : "HH:mm" }}</strong>
+              <br />
+              {{
+                airportDisplayMapping[flight.san_bay_di] || flight.san_bay_di
+              }}
+            </p>
+            <div>
+              <span
+                style="
+                  display: flex;
+                  justify-content: center;
+                  font-size: 0.8rem;
+                  color: #929292;
+                "
+              >
+                {{ getDuration(flight) }}
+              </span>
+              <hr style="width: 150px; border: 1px solid gray; margin: 0" />
+              <span
+                style="
+                  display: flex;
+                  justify-content: center;
+                  font-size: 0.8rem;
+                  color: #929292;
+                "
+              >
+                {{ flight.chang_bay }}
+              </span>
+            </div>
+            <p>
+              <strong>{{ flight.gio_ha_canh | date : "HH:mm" }}</strong>
+              <br />
+              {{
+                airportDisplayMapping[flight.san_bay_den] || flight.san_bay_den
+              }}
+            </p>
+          </div>
+          <div class="promo">
+            <p>
+              <i class="bi bi-cake2" style="color: orange"></i> Sale sinh nhật
+            </p>
+            <p><i class="bi bi-ticket-perforated"></i> Ưu đãi</p>
+            <p><i class="bi bi-check-lg"></i> Cho phép hoàn vé</p>
+          </div>
+        </div>
+        <div class="right">
+          <div class="price">
+            <p>{{ flight.gia_ghe | number }} VND <sub>/khách</sub></p>
+          </div>
+          <button
+            class="btn btn-lg rounded-4 d-block mx-auto w-75"
+            (click)="onSelectFlight(flight)"
+          >
+            Chọn
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,30 @@
+<header class="header">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand logo-header" href="/admin">
+                <img src="assets/Logo.png" alt="Airnova Logo">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav"> 
+                    <li class="nav-item me-4">
+                        <a class="nav-link" [routerLink]="['/admin']" role="button">Lịch sử đặt vé</a>
+                    </li>
+                </ul>
+                <!-- Admin info dropdown -->
+                <div class="dropdown">
+                    <button class="btn user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <span class="username">Admin</span>
+                        <i class="bi bi-chevron-down text-secondary"></i>
+                    </button>
+                    <ul class="dropdown-menu custom-dropdown dropdown-menu-end">
+                        <!-- Phần menu có nền trắng -->
+                        <div class="white-section">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person custom-icon"></i> Tài khoản Admin</a></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-power custom-icon"></i> Đăng xuất</a></li>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

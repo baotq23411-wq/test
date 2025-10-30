@@ -1,0 +1,151 @@
+<section>
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+      <!-- Logo -->
+      <a class="navbar-brand logo-header" href="">
+        <img src="assets/Logo.png" alt="Airnova Logo" />
+      </a>
+      <!-- Toggle button for mobile -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Navbar links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/faq-ap"
+              (click)="collapseNavbar()"
+              >Airnova Priority</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/promotions"
+              (click)="collapseNavbar()"
+              >Ưu đãi</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/travel-guide"
+              (click)="collapseNavbar()"
+              >Cẩm nang du lịch</a
+            >
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              data-bs-toggle="dropdown"
+            >
+              Hỗ trợ <i class="bi bi-chevron-down"></i>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/faq"
+                    (click)="collapseNavbar()"
+                    >Trợ giúp</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/contact-info"
+                    (click)="collapseNavbar()"
+                    >Thông tin liên hệ</a
+                  >
+                </li>
+              </ul>
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex gap-3">
+          <button
+            class="btn btn-login rounded-4"
+            [routerLink]="['/login']"
+            *ngIf="!authService.isLoggedIn()"
+          >
+            Đăng nhập
+          </button>
+          <button
+            class="btn btn-signup rounded-4"
+            [routerLink]="['/register']"
+            *ngIf="!authService.isLoggedIn()"
+          >
+            Đăng ký
+          </button>
+        </div>
+        <!-- User info dropdown -->
+        <div class="dropdown" *ngIf="authService.isLoggedIn()">
+          <button
+            class="btn user-dropdown-btn dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+          >
+            <span class="username">{{
+              currentAccount?.ho_ten || "Username"
+            }}</span>
+            <span class="mx-2">|</span>
+            <i class="bi bi-coin text-warning"></i>
+            <span class="mx-1"
+              >{{ currentAccount?.diem_kha_dung || 0 }} điểm</span
+            >
+            <i class="bi bi-chevron-down text-secondary"></i>
+          </button>
+          <ul class="dropdown-menu custom-dropdown">
+            <li class="dropdown-header" [ngClass]="membershipClass">
+              <p class="fw-bold text-white mb-0">
+                {{ currentAccount?.ho_ten || "Username" }}
+              </p>
+              <p class="text-white small mb-0">
+                Bạn là thành viên <b>{{ membership }}</b>
+              </p>
+            </li>
+            <!-- Phần menu có nền trắng -->
+            <div class="white-section">
+              <li>
+                <a class="dropdown-item" href="/account-point">
+                  <i class="bi bi-coin custom-icon"></i>
+                  {{ currentAccount?.diem_kha_dung || 0 }} điểm
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/account-booking-history">
+                  <i class="bi bi-list text-warning custom-icon"></i>
+                  Lịch sử đặt vé
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/account-passenger-list">
+                  <i class="bi bi-people custom-icon"></i>
+                  Thông tin hành khách
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/account-edit">
+                  <i class="bi bi-person custom-icon"></i>
+                  Tài khoản
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item text-danger" (click)="logout()">
+                  <i class="bi bi-power custom-icon"></i>
+                  Đăng xuất
+                </a>
+              </li>
+            </div>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</section>

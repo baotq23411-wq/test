@@ -1,0 +1,153 @@
+.footer {
+    background-color: #19232d;
+    color: #979797;
+    padding: 40px 0;
+}
+.logo-footer {
+    width: 15rem;
+}
+.small-logo {
+    max-width: 15rem;
+}
+.footer a {
+    color: #979797;
+    text-decoration: none;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+.social-icons a {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #979797;
+}
+.payment-methods-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;/* Thay vì fit-content */
+}
+
+.payment-methods div {
+    width: 60px;
+    height: 40px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    position: relative;
+}
+.payment-methods img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    position: absolute;
+}
+.social-icons a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #979797;
+}
+
+.note1, .note2 {
+    margin-left: 12rem;
+    margin-right: auto;
+}
+
+.logo-footer {
+    width: 75%;
+}
+hr {
+    border-color: #ccc;
+    margin: 20px 0;
+    width: 100%;
+}
+h5 {
+    color: white;
+}
+.copyright {
+    color: white;
+}
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+    padding: 20px;
+}
+
+/* CSS đa thiết bị */
+@media (max-width: 912px) {
+    .footer-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-col {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+    .small-logo {
+        max-width: 50%;
+        display: block;
+        margin: 0 auto; 
+    }
+    .payment-methods {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .payment-methods div {
+        width: 50px;
+        height: 35px;
+        margin: 5px;
+    }
+    .note1, .note2 {
+        margin: 10px auto; 
+        text-align: center;
+    }
+    .social-icons {
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+    .social-icons a {
+        width: auto;
+        padding: 5px;
+    }
+    h5 {
+        text-align: center;
+    }
+    .footer ul {
+        padding: 0;
+        text-align: center;
+    }
+    .footer ul li {
+        list-style: none;
+    }
+    .logo-footer {
+        max-width: 30%;
+        display: block;
+        margin: 0 auto;
+    }
+}

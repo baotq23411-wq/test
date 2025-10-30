@@ -1,0 +1,252 @@
+<div class="container-fluid p-4">
+  <div class="content">
+    <h2 class="mb-3 fw-bold">Lịch sử đặt vé</h2>
+
+    <!-- Bộ lọc theo trạng thái vé -->
+    <div class="mb-4">
+      <label for="filterStatus" class="fw-bold mb-2">Lọc theo trạng thái vé:</label>
+      <select
+        #filterSelect
+        id="filterStatus"
+        class="form-select"
+        (change)="onFilterChange(filterSelect.value)"
+      >
+        <option value="all" [selected]="filterStatus === 'all'">Tất cả</option>
+        <option value="Đã hoàn" [selected]="filterStatus === 'Đã hoàn'">
+          Đã hoàn
+        </option>
+        <option
+          value="Đã thanh toán"
+          [selected]="filterStatus === 'Đã thanh toán'"
+        >
+          Đã thanh toán
+        </option>
+      </select>
+    </div>
+
+    <div
+      class="ticket-list"
+      *ngIf="filteredBookingHistoryList && filteredBookingHistoryList.length"
+    >
+      <div
+        class="ticket-item"
+        *ngFor="let history of filteredBookingHistoryList"
+      >
+        <div class="ticket-row">
+          <div class="ticket-col">
+            <div class="airline">
+              <img
+                [src]="
+                  getAirlineLogo(
+                    history.veDetail.chuyenBay.hang_hang_khong ||
+                      'Hãng hàng không'
+                  )
+                "
+                alt="{{
+                  history.veDetail.chuyenBay.hang_hang_khong ||
+                    'Hãng hàng không'
+                }}"
+                class="airline-logo"
+              />
+              <span class="airline-name fw-bold">
+                {{
+                  history.veDetail?.chuyenBay?.hang_hang_khong ||
+                    "Hãng hàng không"
+                }}
+              </span>
+            </div>
+          </div>
+          <div class="ticket-header">
+            <div class="ticket-date">
+              <strong>Ngày đặt vé:</strong>
+              {{ getVietnameseDate(history.lichSu.ngay_dat_ve) }}
+            </div>
+          </div>
+        </div>
+        <div class="ticket-row">
+          <div class="ticket-col">
+            <p class="flight-code">
+              <strong>Mã chuyến bay:</strong>
+              {{ history.veDetail?.chuyenBay?.ma_chuyen_bay }}
+            </p>
+          </div>
+          <div class="ticket-col">
+            <p class="passenger">
+              <strong>Hành khách:</strong>
+              {{ history.hanhKhach.danh_xung }}.
+              {{ history.hanhKhach.ho_hanh_khach }}
+              {{ history.hanhKhach.ten_hanh_khach }}
+            </p>
+          </div>
+        </div>
+        <div class="ticket-row">
+          <div class="ticket-col">
+            <p class="booking-code">
+              <strong>Mã đặt chỗ:</strong>
+              {{ history.lichSu.ma_lich_su_dat_ve }}
+            </p>
+          </div>
+          <div class="ticket-col">
+            <p class="route">
+              <strong>Lộ trình:</strong>
+              {{
+                airportMapping[history.veDetail?.chuyenBay?.san_bay_di] ||
+                  history.veDetail?.chuyenBay?.san_bay_di
+              }}
+              →
+              {{
+                airportMapping[history.veDetail?.chuyenBay?.san_bay_den] ||
+                  history.veDetail?.chuyenBay?.san_bay_den
+              }}
+            </p>
+          </div>
+        </div>
+        <div class="ticket-row">
+          <div class="ticket-col">
+            <p class="ticket-code">
+              <strong>Mã vé:</strong>
+              {{ history.veDetail.ma_ve }}
+            </p>
+          </div>
+          <div class="ticket-col">
+            <p class="flight-date">
+              <strong>Giờ bay:</strong>
+              {{ getVietnameseDate(history.veDetail?.chuyenBay?.gio_cat_canh) }}
+            </p>
+          </div>
+        </div>
+        <div class="ticket-row">
+          <div class="ticket-col">
+            <p class="ticket-status">
+              <strong>Trạng thái vé:</strong>
+              {{ history.veDetail?.trang_thai_ve }}
+            </p>
+          </div>
+          <div
+            class="ticket-col"
+            *ngIf="history.veDetail?.trang_thai_ve !== 'Đã hoàn'"
+          >
+            <p class="flight-status">
+              <strong>Trạng thái chuyến bay:</strong>
+              {{ getFlightStatus(history.veDetail) }}
+            </p>
+          </div>
+        </div>
+        <div class="ticket-row">
+          <button
+            class="btn btn-lg rounded-4"
+            (click)="openTicketDetail(history, history.veDetail)"
+          >
+            Chi tiết vé
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Popup Chi tiết vé -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="container p-5">
+      <h2 class="fw-bold">Chi tiết vé</h2>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row">
+            <!-- Thông tin chuyến bay và ghế -->
+            <div class="col-12 col-md-8">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  [src]="
+                    getAirlineLogo(
+                      selectedTicket?.chuyenBay?.hang_hang_khong ||
+                        'Hãng hàng không'
+                    )
+                  "
+                  alt="{{
+                    selectedTicket?.chuyenBay?.hang_hang_khong ||
+                      'Hãng hàng không'
+                  }}"
+                  class="me-2"
+                  style="width: 50px"
+                />
+                <span class="fw-bold">
+                  {{
+                    selectedTicket?.chuyenBay?.hang_hang_khong ||
+                      "Hãng hàng không"
+                  }}
+                </span>
+              </div>
+              <p class="mb-2">
+                <strong>Hành khách:</strong>
+                {{ selectedHistory?.hanhKhach.danh_xung }}.
+                {{ selectedHistory?.hanhKhach.ho_hanh_khach }}
+                {{ selectedHistory?.hanhKhach.ten_hanh_khach }}
+              </p>
+              <!-- Hiển thị mã chuyến bay trong modal -->
+              <p class="mb-2">
+                <strong>Mã chuyến bay:</strong>
+                {{ selectedTicket?.chuyenBay?.ma_chuyen_bay }}
+              </p>
+              <!-- Thông tin ghế -->
+              <p class="mb-2">
+                <strong>Ghế:</strong>
+                {{ selectedTicket?.ghe?.ma_ghe }} -
+                {{ selectedTicket?.ghe?.hang_ghe }}
+              </p>
+              <!-- Thông tin chuyến bay -->
+              <p class="mb-2">
+                <strong>Giờ cất cánh:</strong>
+                {{ getVietnameseDate(selectedTicket?.chuyenBay?.gio_cat_canh) }}
+                -
+                {{
+                  airportMapping[selectedTicket?.chuyenBay?.san_bay_di] ||
+                    selectedTicket?.chuyenBay?.san_bay_di
+                }}
+              </p>
+              <p class="mb-2">
+                <strong>Giờ hạ cánh:</strong>
+                {{ getVietnameseDate(selectedTicket?.chuyenBay?.gio_ha_canh) }}
+                -
+                {{
+                  airportMapping[selectedTicket?.chuyenBay?.san_bay_den] ||
+                    selectedTicket?.chuyenBay?.san_bay_den
+                }}
+              </p>
+              <!-- Hiển thị trạng thái chuyến bay nếu vé chưa hoàn -->
+              <p
+                class="mb-2"
+                *ngIf="selectedTicket?.trang_thai_ve !== 'Đã hoàn'"
+              >
+                <strong>Trạng thái chuyến bay:</strong>
+                {{ getFlightStatus(selectedTicket) }}
+              </p>
+              <p class="mb-2">
+                <strong>Trạng thái vé:</strong>
+                {{ selectedTicket?.trang_thai_ve }}
+              </p>
+            </div>
+            <div class="col-12 col-md-4 d-flex flex-column align-items-end">
+              <p class="mb-3">
+                <strong>Ngày đặt vé:</strong>
+                {{ getVietnameseDate(selectedHistory?.lichSu?.ngay_dat_ve) }}
+              </p>
+              <p class="mb-3">
+                <strong>Mã đặt chỗ:</strong>
+                {{ selectedHistory?.lichSu?.ma_lich_su_dat_ve }}
+              </p>
+              <p class="mb-3">
+                <strong>Mã vé:</strong>
+                {{ selectedTicket?.ma_ve }}
+              </p>
+              <p class="mb-3">
+                <strong>Giá vé:</strong>
+                {{ selectedTicket?.gia | number }} VND
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-end mt-3">
+        <button class="btn btn-custom" (click)="closeModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>

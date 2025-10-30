@@ -1,0 +1,121 @@
+<section class="p-4">
+  <h2>
+    <i
+      class="bi bi-box-arrow-left"
+      onclick="window.history.back()"
+      style="cursor: pointer"
+    ></i>
+    Thanh toán
+  </h2>
+  <div class="row">
+    <div class="col-lg-8 col-md-7 col-sm-6 order-2 order-md-1 order-sm-1">
+      <div class="payment-options rounded-4 shadow p-4">
+        <h4 class="mb-3">Chọn ứng dụng thanh toán</h4>
+        <div
+          class="payment-item rounded-4"
+          *ngFor="let method of paymentMethods"
+          [class.active]="method.active"
+        >
+          <a
+            href="#"
+            class="payment-method"
+            (click)="selectMethod(method, $event)"
+          >
+            <span class="payment-method-name">{{ method.name }}</span>
+            <img
+              *ngIf="method.imgSrc"
+              [src]="method.imgSrc"
+              [alt]="method.name"
+            />
+          </a>
+          <div
+            class="payment-details text-center"
+            [class.active]="method.active"
+          >
+            <img
+              *ngIf="method.imgDetail"
+              class="img-fluid"
+              [src]="method.imgDetail"
+              [alt]="method.name"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4 col-md-5 col-sm-6 order-1 order-md-2 order-sm-2 mb-3">
+      <div class="flight-summary rounded-4 shadow">
+        <div class="summary-header p-2">
+          <h5 class="bi bi-airplane-engines-fill text-center">
+            Tóm tắt vé máy bay
+          </h5>
+        </div>
+        <div class="summary-content">
+          <!-- Logo & tên hãng hàng không -->
+          <div class="mb-3">
+            <img
+              [src]="
+                airlineLogoMapping[flight?.hang_hang_khong] ||
+                'assets/default.png'
+              "
+              alt="{{ flight?.hang_hang_khong }}"
+              style="width: 40px; margin-right: 5px"
+            />
+            <strong>{{ flight?.hang_hang_khong }}</strong>
+          </div>
+          <!-- Thời gian & địa điểm -->
+          <div class="time-about">
+            <div class="time-location">
+              <div class="time">
+                {{ flight?.gio_cat_canh | date : "HH:mm" }}
+              </div>
+              <div class="date">
+                {{ getVietnameseDate(flight?.gio_cat_canh) }}
+              </div>
+              <div class="location">
+                {{
+                  airportDisplayMapping[flight?.departure] || flight?.departure
+                }}
+              </div>
+            </div>
+            <div class="flight-duration">
+              <div class="duration">{{ getDuration(flight) }}</div>
+              <div class="line"></div>
+              <div class="direct">{{ flight?.chang_bay }}</div>
+            </div>
+            <div class="time-location">
+              <div class="time">{{ flight?.gio_ha_canh | date : "HH:mm" }}</div>
+              <div class="date">
+                {{ getVietnameseDate(flight?.gio_ha_canh) }}
+              </div>
+              <div class="location">
+                {{ airportDisplayMapping[flight?.arrival] || flight?.arrival }}
+              </div>
+            </div>
+          </div>
+          <hr />
+          <!-- Tính tiền -->
+          <div class="calculate">
+            <div class="calculate-row">
+              <span>Người lớn (x{{ adultCount }}):</span>
+              <span>{{ flight?.gia_ghe | number }} VND</span>
+            </div>
+            <div class="calculate-row" *ngIf="childCount > 0">
+              <span>Trẻ em (x{{ childCount }}):</span>
+              <span>{{ flight?.gia_ghe * 0.9 | number }} VND</span>
+            </div>
+            <div class="calculate-row" *ngIf="infantCount > 0">
+              <span>Em bé (x{{ infantCount }}):</span>
+              <span>{{ flight?.gia_ghe * 0.1 | number }} VND</span>
+            </div>
+          </div>
+          <div class="total">
+            <h3>Thanh toán</h3>
+            <h3>{{ totalPrice | number }} VND</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>

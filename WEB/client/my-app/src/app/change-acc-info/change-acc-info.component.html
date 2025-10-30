@@ -1,0 +1,144 @@
+<div class="container-fluid p-4">
+  <div class="row">
+    <div class="col-lg-4">
+      <app-user-toolbar></app-user-toolbar>
+    </div>
+    <div class="col-lg-8">
+      <div class="change-info-container">
+        <h2 class="mb-3 fw-bold">Thay đổi thông tin</h2>
+        <form [formGroup]="accForm" (ngSubmit)="onSubmit()">
+          <!-- Tên tài khoản -->
+          <div class="form-group mb-3">
+            <label for="ho_ten" class="form-label">
+              Tên tài khoản<span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="ho_ten"
+              class="form-control"
+              formControlName="ho_ten"
+              placeholder="Nhập họ và tên"
+            />
+            <small
+              *ngIf="accForm.get('ho_ten')?.touched && accForm.get('ho_ten')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập họ và tên.
+            </small>
+            <small
+              *ngIf="accForm.get('ho_ten')?.touched && accForm.get('ho_ten')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Họ và tên chỉ bao gồm chữ và khoảng trắng.
+            </small>
+          </div>
+
+          <!-- Số điện thoại -->
+          <div class="form-group mb-3">
+            <label for="so_dien_thoai" class="form-label">
+              Số điện thoại<span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="so_dien_thoai"
+              class="form-control"
+              formControlName="so_dien_thoai"
+              placeholder="Nhập số điện thoại"
+              (input)="formatPhoneNumber()"
+            />
+            <small
+              *ngIf="accForm.get('so_dien_thoai')?.touched && accForm.get('so_dien_thoai')?.errors?.['required']"
+              class="text-danger"
+            >
+              Vui lòng nhập số điện thoại.
+            </small>
+            <small
+              *ngIf="accForm.get('so_dien_thoai')?.touched && accForm.get('so_dien_thoai')?.errors?.['pattern']"
+              class="text-danger"
+            >
+              Số điện thoại không hợp lệ.
+            </small>
+          </div>
+
+          <!-- Email (readonly) -->
+          <div class="form-group mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              formControlName="email"
+              readonly
+            />
+          </div>
+
+          <!-- Checkbox thay đổi mật khẩu -->
+          <div class="form-group checkbox-group mb-3">
+            <input
+              type="checkbox"
+              id="changePassword"
+              formControlName="changePassword"
+            />
+            <label for="changePassword">Tôi muốn thay đổi mật khẩu</label>
+          </div>
+
+          <!-- Các ô nhập mật khẩu, chỉ hiển thị khi changePassword === true -->
+          <div *ngIf="accForm.get('changePassword')?.value">
+            <div class="form-group mb-3">
+              <label for="currentPassword" class="form-label">
+                Mật khẩu hiện tại<span class="required">*</span>
+              </label>
+              <input
+                type="password"
+                id="currentPassword"
+                class="form-control"
+                formControlName="currentPassword"
+              />
+              <small
+                *ngIf="accForm.get('currentPassword')?.touched && accForm.get('currentPassword')?.errors?.['required']"
+                class="text-danger"
+              >
+                Vui lòng nhập mật khẩu hiện tại.
+              </small>
+              <small
+                *ngIf="accForm.get('currentPassword')?.touched && accForm.get('currentPassword')?.errors?.['minlength']"
+                class="text-danger"
+              >
+                Mật khẩu phải có ít nhất 6 ký tự.
+              </small>
+            </div>
+            <div class="form-group mb-3">
+              <label for="newPassword" class="form-label">
+                Mật khẩu mới<span class="required">*</span>
+              </label>
+              <input
+                type="password"
+                id="newPassword"
+                class="form-control"
+                formControlName="newPassword"
+              />
+              <small
+                *ngIf="accForm.get('newPassword')?.touched && accForm.get('newPassword')?.errors?.['required']"
+                class="text-danger"
+              >
+                Vui lòng nhập mật khẩu mới.
+              </small>
+              <small
+                *ngIf="accForm.get('newPassword')?.touched && accForm.get('newPassword')?.errors?.['minlength']"
+                class="text-danger"
+              >
+                Mật khẩu phải có ít nhất 6 ký tự.
+              </small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-lg rounded-4">
+            Lưu thông tin
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

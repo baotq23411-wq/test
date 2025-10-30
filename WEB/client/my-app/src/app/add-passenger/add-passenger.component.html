@@ -1,0 +1,128 @@
+<div class="container mt-2 rounded-4">
+  <h2 class="mb-4 fw-bold">
+    {{ editingCustomer ? "Chỉnh sửa hành khách" : "Thêm hành khách" }}
+  </h2>
+  <form [formGroup]="passengerForm" (ngSubmit)="onSubmit()">
+    <div class="row mb-3">
+      <div class="col-4">
+        <label for="danh_xung" class="form-label">Danh xưng</label>
+        <select
+          id="danh_xung"
+          class="form-select rounded-4"
+          formControlName="danh_xung"
+          required
+        >
+          <option value="" hidden>Chọn danh xưng</option>
+          <option value="Mr">Ông (Mr)</option>
+          <option value="Mrs">Bà (Mrs)</option>
+          <option value="Ms">Cô (Ms)</option>
+        </select>
+        <small
+          *ngIf="passengerForm.get('danh_xung')?.touched && passengerForm.get('danh_xung')?.errors?.['required']"
+        >
+          Vui lòng chọn danh xưng.
+        </small>
+      </div>
+      <div class="col-4">
+        <label for="ho_hanh_khach" class="form-label">Họ</label>
+        <input
+          type="text"
+          class="form-control rounded-4"
+          id="ho_hanh_khach"
+          placeholder="Nhập họ"
+          formControlName="ho_hanh_khach"
+          required
+        />
+        <small
+          *ngIf="passengerForm.get('ho_hanh_khach')?.touched && passengerForm.get('ho_hanh_khach')?.errors?.['required']"
+        >
+          Vui lòng nhập họ.
+        </small>
+      </div>
+      <div class="col-4">
+        <label for="ten_hanh_khach" class="form-label">Tên</label>
+        <input
+          type="text"
+          class="form-control rounded-4"
+          id="ten_hanh_khach"
+          placeholder="Nhập tên"
+          formControlName="ten_hanh_khach"
+          required
+        />
+        <small
+          *ngIf="passengerForm.get('ten_hanh_khach')?.touched && passengerForm.get('ten_hanh_khach')?.errors?.['required']"
+        >
+          Vui lòng nhập tên.
+        </small>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="so_dien_thoai" class="form-label">Số điện thoại</label>
+      <input
+        type="tel"
+        class="form-control rounded-4"
+        id="so_dien_thoai"
+        placeholder="Nhập số điện thoại (nếu có)"
+        formControlName="so_dien_thoai"
+        (input)="formatPhoneNumber()"
+      />
+      <small
+        *ngIf="passengerForm.get('so_dien_thoai')?.touched && passengerForm.get('so_dien_thoai')?.errors?.['pattern']"
+      >
+        Số điện thoại không hợp lệ.
+      </small>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-6">
+        <label for="quoc_tich" class="form-label">Quốc tịch</label>
+        <select
+          id="quoc_tich"
+          class="form-select rounded-4"
+          formControlName="quoc_tich"
+          required
+        >
+          <option value="" disabled hidden>Chọn quốc tịch</option>
+          <option value="Việt Nam">Việt Nam</option>
+          <option value="Hoa Kỳ">Hoa Kỳ</option>
+          <option value="Anh">Anh</option>
+          <option value="Trung Quốc">Trung Quốc</option>
+        </select>
+        <small
+          *ngIf="passengerForm.get('quoc_tich')?.touched && passengerForm.get('quoc_tich')?.errors?.['required']"
+        >
+          Vui lòng chọn quốc tịch.
+        </small>
+      </div>
+      <div class="col-6">
+        <label for="ngay_sinh" class="form-label">Ngày sinh</label>
+        <input
+          type="date"
+          class="form-control rounded-4"
+          id="ngay_sinh"
+          formControlName="ngay_sinh"
+          required
+        />
+        <small
+          *ngIf="passengerForm.get('ngay_sinh')?.touched && passengerForm.get('ngay_sinh')?.errors?.['required']"
+        >
+          Vui lòng nhập ngày sinh.
+        </small>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4 mb-3">
+      <button
+        type="button"
+        class="btn btn-huybo me-3 rounded-4"
+        (click)="onCancel()"
+      >
+        Hủy bỏ
+      </button>
+      <button type="submit" class="btn btn-luu rounded-4">
+        {{ editingCustomer ? "Cập nhật" : "Lưu thông tin" }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,197 @@
+.container-fluid {
+  background-image: url(/assets/background-banner.jpg);
+  background-size: cover; /* Giữ nguyên tỷ lệ, ảnh không bị vỡ */
+  background-position: center; /* Canh giữa */
+  background-repeat: no-repeat; /* Không lặp ảnh */
+  height: 100%;
+  padding: 6%;
+  /* Thêm lớp overlay */
+  background-color: rgba(0, 0, 0, 0.2);
+  background-blend-mode: darken;
+}
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 900px; /* Giới hạn chiều rộng card */
+}
+/* Nút Vé máy bay */
+.pages {
+  background-color: white;
+  color: white;
+  font-weight: bold;
+  border: #f7941d 1px solid;
+}
+
+.pages:hover {
+  background-color: #f7941d;
+  color: white;
+}
+
+.pages.active {
+  background-color: #f7941d !important;
+  color: white !important;
+}
+
+/* Nút Cẩm nang du lịch */
+.pages.btn-light {
+  background-color: transparent;
+  border: 1px solid #f7941d;
+  color: white;
+}
+
+.pages.btn-light:hover {
+  background-color: white;
+  color: #262262;
+}
+
+.pages.btn-light:active {
+  background-color: gray !important;
+  color: white !important;
+}
+
+/* Nút chọn "Một chiều" và "Khứ hồi" */
+.wayTypes {
+  background: transparent;
+  color: white;
+  border: 1px solid #f7941d;
+}
+
+.search-btn {
+  background: #f7941d;
+  color: white;
+  font-weight: bold;
+}
+
+.wayTypes:hover,
+.wayTypes.active {
+  background-color: #262262;
+  color: white;
+  border: 1px solid #f7941d;
+}
+
+.search-btn:hover,
+.search-btn.active {
+  background-color: #e5830f;
+}
+
+/* Dropdown */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  background: white;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.passenger-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.passenger-item span {
+  color: black;
+}
+
+/* Nút "Xong" căn giữa */
+.dropdown-content button.btn-lg {
+  align-self: center;
+  background-color: #f7941d;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.dropdown-content button.btn-lg:hover {
+  background-color: #e5830f;
+  color: white;
+}
+
+.dropdown-content button.btn-lg:active {
+  background-color: rgba(0, 0, 0, 0);
+  color: #f7941d;
+}
+
+/* Định dạng chung cho layout */
+.trip-options,
+.flight-details,
+.passenger-class {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wayTypes {
+  font-weight: bold;
+}
+
+.flight-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Định dạng từng ô nhập liệu */
+.flight-details .col-md-5 {
+  flex: 1; /* Giúp các ô chia đều không gian */
+  min-width: 230px; /* Đảm bảo hiển thị tốt trên màn hình nhỏ */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .trip-options,
+  .flight-details,
+  .passenger-class {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flight-details .col-md-5 {
+    width: 100%;
+  }
+  .form-label {
+    color: white !important; /* Chuyển sang màu trắng khi màn hình nhỏ */
+  }
+}
+
+.passenger-quantity {
+  background-color: white; /* Đảm bảo nền trắng */
+  color: black;
+}
+
+.form-label {
+  font-weight: bold;
+  color: white;
+}
+#form-label-1 {
+  font-weight: bold;
+  color: black;
+}
+
+@media (max-width: 376px) {
+  .passenger-n-seatclass {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .passenger-quantity {
+    width: 100%;
+  }
+}

@@ -1,0 +1,117 @@
+<div class="sidebar">
+  <!-- Phần user-info -->
+  <div class="user-info text-center">
+    <div>
+      <i class="bi bi-person"></i>{{ currentAccount?.ho_ten || "User name" }}
+    </div>
+    <div class="membership {{ membershipClass }}">{{ membership }}</div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Menu Items -->
+  <button class="menu-item" type="button" [routerLink]="['/account-point']">
+    <i class="bi bi-coin"></i>
+    <!-- Hiển thị số điểm khả dụng -->
+    <p>{{ currentAccount?.diem_kha_dung || 0 }}</p>
+  </button>
+  <button
+    class="menu-item"
+    type="button"
+    [routerLink]="['/account-booking-history']"
+  >
+    <i class="bi bi-list"></i>
+    <p>Lịch sử đặt vé</p>
+  </button>
+  <button
+    class="menu-item"
+    type="button"
+    [routerLink]="['/account-passenger-list']"
+  >
+    <i class="bi bi-people"></i>
+    <p>Thông tin hành khách</p>
+  </button>
+  <button class="menu-item" type="button" [routerLink]="['/account-edit']">
+    <i class="bi bi-gear"></i>
+    <p>Tài khoản</p>
+  </button>
+  <button class="menu-item" type="button" (click)="logout()">
+    <i class="bi bi-power"></i>
+    <p>Đăng xuất</p>
+  </button>
+</div>
+
+<!-- Navbar cho màn hình nhỏ (d-lg-none) -->
+<nav class="navbar navbar-expand-lg navbar-light d-lg-none">
+  <div class="container-fluid">
+    <!-- Toggle Button -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#sidebarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Sidebar -->
+    <div class="collapse navbar-collapse" id="sidebarNav">
+      <ul class="navbar-nav w-100">
+        <li class="nav-item">
+          <button
+            class="menu-item"
+            type="button"
+            [routerLink]="['/account-point']"
+            (click)="collapseSidebar()"
+          >
+            <i class="bi bi-coin"></i>
+            <p>{{ currentAccount?.diem_kha_dung || 0 }}</p>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="menu-item"
+            type="button"
+            [routerLink]="['/account-booking-history']"
+            (click)="collapseSidebar()"
+          >
+            <i class="bi bi-list"></i>
+            <p>Lịch sử đặt vé</p>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="menu-item"
+            type="button"
+            [routerLink]="['/account-passenger-list']"
+            (click)="collapseSidebar()"
+          >
+            <i class="bi bi-people"></i>
+            <p>Thông tin hành khách</p>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="menu-item"
+            type="button"
+            [routerLink]="['/account-edit']"
+            (click)="collapseSidebar()"
+          >
+            <i class="bi bi-gear"></i>
+            <p>Tài khoản</p>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="menu-item"
+            type="button"
+            (click)="logout()"
+            (click)="collapseSidebar()"
+          >
+            <i class="bi bi-power"></i>
+            <p>Đăng xuất</p>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

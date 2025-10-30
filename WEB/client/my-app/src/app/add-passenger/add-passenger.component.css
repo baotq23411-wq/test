@@ -1,0 +1,49 @@
+.container {
+  background-color: #fff;
+  padding: 1.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  font-size: 1rem;
+  border-radius: 0.5rem;
+}
+
+small {
+  color: red;
+}
+
+.btn-huybo {
+  background-color: darkgrey;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-huybo:hover {
+  background-color: grey;
+}
+
+.btn-luu {
+  background-color: #f7951d;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-luu:hover {
+  background-color: #e6850f;
+}

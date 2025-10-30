@@ -1,0 +1,195 @@
+<div class="container-fluid pt-3">
+  <div class="d-flex justify-content-start mb-3">
+    <button
+      class="pages btn btn-light me-3"
+      [class.active]="isActive('/')"
+      [routerLink]="['/']"
+    >
+      <i class="bi bi-airplane"></i> Vé máy bay
+    </button>
+    <button
+      class="pages btn btn-light"
+      [class.active]="isActive('/travel-guide')"
+      [routerLink]="['/travel-guide']"
+    >
+      <i class="bi bi-map"></i> Cẩm nang du lịch
+    </button>
+  </div>
+
+  <!-- Một chiều / Khứ hồi -->
+  <div class="trip-options mb-3">
+    <div>
+      <button
+        class="wayTypes btn btn me-2"
+        (click)="selectOneWay()"
+        [class.active]="tripType === 'oneway'"
+      >
+        Một chiều
+      </button>
+      <button
+        class="wayTypes btn btn"
+        (click)="selectRoundTrip()"
+        [class.active]="tripType === 'roundtrip'"
+      >
+        Khứ hồi
+      </button>
+    </div>
+    <div class="passenger-n-seatclass d-flex">
+      <div class="dropdown-container">
+        <button
+          class="passenger-quantity btn btn dropdown-toggle me-3"
+          type="button"
+          (click)="toggleDropdown()"
+        >
+          {{ passengerText }}
+        </button>
+        <div class="dropdown-content mt-2" *ngIf="isDropdownOpen">
+          <div class="passenger-item">
+            <span>Người lớn</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('adult', -1)"
+            >
+              -
+            </button>
+            <span>{{ adultCount }}</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('adult', 1)"
+            >
+              +
+            </button>
+          </div>
+          <div class="passenger-item">
+            <span>Trẻ em</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('child', -1)"
+            >
+              -
+            </button>
+            <span>{{ childCount }}</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('child', 1)"
+            >
+              +
+            </button>
+          </div>
+          <div class="passenger-item">
+            <span>Em bé</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('infant', -1)"
+            >
+              -
+            </button>
+            <span>{{ infantCount }}</span>
+            <button
+              class="btn btn-light"
+              (click)="updatePassengers('infant', 1)"
+            >
+              +
+            </button>
+          </div>
+          <button class="btn btn-lg" (click)="toggleDropdown()">Xong</button>
+        </div>
+      </div>
+      <!-- Select hạng ghế -->
+      <select class="form-select" [(ngModel)]="seatClass">
+        <option value="Phổ thông">Phổ thông</option>
+        <option value="Thương gia">Thương gia</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Từ / Đến / Ngày khởi hành / Ngày về -->
+  <div class="flight-details mb-3">
+    <div class="col-md-5">
+      <label class="form-label">Từ</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-geo"></i></span>
+        <select class="form-select" [(ngModel)]="departureAirport">
+          <option value="SGN">TP.HCM (SGN)</option>
+          <option value="HAN">Hà Nội (HAN)</option>
+          <option value="DAD">Đà Nẵng (DAD)</option>
+          <option value="CXR">Cam Ranh (CXR)</option>
+          <option value="PQC">Phú Quốc (PQC)</option>
+          <option value="HPH">Cát Bi (HPH)</option>
+          <option value="VDO">Vân Đồn (VDO)</option>
+          <option value="HUI">Phú Bài (HUI)</option>
+          <option value="DLI">Liên Khương (DLI)</option>
+          <option value="THD">Thọ Xuân (THD)</option>
+          <option value="VCA">Cần Thơ (VCA)</option>
+          <option value="DIN">Điện Biên Phủ (DIN)</option>
+          <option value="VII">Vinh (VII)</option>
+          <option value="VDH">Đồng Hới (VDH)</option>
+          <option value="TBB">Tuy Hòa (TBB)</option>
+          <option value="VCL">Chu Lai (VCL)</option>
+          <option value="PXU">Pleiku (PXU)</option>
+          <option value="BMV">Buôn Ma Thuột (BMV)</option>
+          <option value="VKG">Rạch Giá (VKG)</option>
+          <option value="CAH">Cà Mau (CAH)</option>
+          <option value="VCS">Côn Đảo (VCS)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <label class="form-label">Đến</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-geo-fill"></i></span>
+        <select class="form-select" [(ngModel)]="arrivalAirport">
+          <option value="SGN">TP.HCM (SGN)</option>
+          <option value="HAN">Hà Nội (HAN)</option>
+          <option value="DAD">Đà Nẵng (DAD)</option>
+          <option value="CXR">Cam Ranh (CXR)</option>
+          <option value="PQC">Phú Quốc (PQC)</option>
+          <option value="HPH">Cát Bi (HPH)</option>
+          <option value="VDO">Vân Đồn (VDO)</option>
+          <option value="HUI">Phú Bài (HUI)</option>
+          <option value="DLI">Liên Khương (DLI)</option>
+          <option value="THD">Thọ Xuân (THD)</option>
+          <option value="VCA">Cần Thơ (VCA)</option>
+          <option value="DIN">Điện Biên Phủ (DIN)</option>
+          <option value="VII">Vinh (VII)</option>
+          <option value="VDH">Đồng Hới (VDH)</option>
+          <option value="TBB">Tuy Hòa (TBB)</option>
+          <option value="VCL">Chu Lai (VCL)</option>
+          <option value="PXU">Pleiku (PXU)</option>
+          <option value="BMV">Buôn Ma Thuột (BMV)</option>
+          <option value="VKG">Rạch Giá (VKG)</option>
+          <option value="CAH">Cà Mau (CAH)</option>
+          <option value="VCS">Côn Đảo (VCS)</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-5 p-0">
+      <label class="form-label">Ngày khởi hành</label>
+      <div class="input-group">
+        <input
+          type="date"
+          class="search-flight form-control"
+          [(ngModel)]="departureDate"
+        />
+      </div>
+    </div>
+    <div class="col-md-5">
+      <label class="form-label">Ngày về</label>
+      <div class="input-group">
+        <input
+          type="date"
+          class="search-flight form-control"
+          [(ngModel)]="returnDate"
+          [disabled]="tripType === 'oneway'"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end">
+    <button class="search-btn btn btn" (click)="onSearch()">
+      <i class="bi bi-search"></i> Tìm chuyến bay
+    </button>
+  </div>
+</div>

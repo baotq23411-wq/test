@@ -1,0 +1,115 @@
+/* Search space container */
+#search-space {
+  background: url("/assets/background-banner.jpg") center/cover no-repeat;
+  height: 30vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Navigation buttons (giữ vị trí theo thiết kế) */
+.pages-button {
+  position: absolute;
+  top: 35px;
+  left: 75px;
+  display: flex;
+}
+
+/* Search box styling */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 0.625rem 1rem;
+  border-radius: 1.5625rem;
+  width: 37.5rem;
+  max-width: 80%;
+}
+
+/* Search icon */
+.search-box i {
+  color: #000;
+  margin-right: 0.625rem;
+}
+
+/* Input field */
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Content blog container */
+.content-blog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Pagination container */
+.pagnition {
+  display: flex;
+  justify-content: center;
+}
+
+/* Button styles for pagination and navigation */
+.pages {
+  background-color: #fff;
+  color: white;
+  font-weight: bold;
+  border: 1px solid #f7941d;
+  cursor: pointer;
+}
+.pages:hover {
+  background-color: #f7941d;
+  color: #fff;
+}
+.pages.active {
+  background-color: #f7941d !important;
+  color: #fff !important;
+}
+
+/* Phiên bản btn-light */
+.pages.btn-light {
+  background: transparent;
+  border: 1px solid #f7941d;
+  color: white;
+}
+.pages.btn-light:hover {
+  background: #fff;
+  color: #262262;
+}
+.pages.btn-light:active {
+  background: gray !important;
+  color: #fff !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pages-button {
+    top: 20px;
+    left: 20px;
+  }
+  .search-box {
+    width: 90%;
+    padding: 0.5rem 0.75rem;
+  }
+  #search-space {
+    height: 40vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-box {
+    width: 95%;
+  }
+  .pages {
+    font-size: 0.8rem;
+    margin-right: 20px;
+  }
+}

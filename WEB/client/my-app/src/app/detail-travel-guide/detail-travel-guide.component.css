@@ -1,0 +1,37 @@
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+.header-image {
+  width: 100%;
+  max-width: 100rem;
+  height: 7rem;
+  object-fit: cover;
+  display: block;
+}
+
+h1 {
+  position: absolute;
+  padding-left: 3rem;
+}
+
+main {
+  margin: 2rem 4rem;
+  text-align: justify;
+}
+
+ul {
+  padding-left: 2rem;
+}
+
+li {
+  margin: 0.8rem 0;
+}
+
+.Airnova {
+  color: #f7941d;
+  text-decoration: none;
+}

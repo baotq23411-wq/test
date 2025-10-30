@@ -1,0 +1,50 @@
+.reasons-container {
+    padding: 2rem 1rem;
+}
+
+.reasons-title {
+    color: #F7941D;
+    font-weight: bold;
+}
+
+.reason-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-shadow: 3px 6px 15px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    min-height: 7rem;
+}
+
+.card-icon {
+    flex-shrink: 0;
+    margin-right: 1rem;
+}
+
+.card-icon img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-content h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.card-content p {
+    font-size: 0.875rem;
+    color: #666;
+    line-height: 1.4;
+    margin: 0;
+}
